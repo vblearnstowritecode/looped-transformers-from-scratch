@@ -6,8 +6,8 @@ From-scratch **Looped Transformer** trained on `TinyStories` (Tesla T4) plus a l
 
 ### Core Intuition
 ```text
-Standard (4 stored blocks -> 4 layers deep):  input -> [B1] -> [B2] -> [B3] -> [B4] -> next word
-Looped   (4 stored blocks -> 10 layers deep): input -> [Pre] -> ([A] -> [B]) x4 (+x0) -> [Coda] -> next word
+Standard (4 stored blocks -> 4 layers deep): input -> [B1] -> [B2] -> [B3] -> [B4] -> next word
+Looped (4 stored blocks -> 10 layers deep): input -> [Pre] -> ([A] -> [B]) x4 (+x0) -> [Coda] -> next word
 ```
 - **Input injection (`x0`):** Re-injecting the prelude state on every loop prevents drift like a photocopy of a photocopy—dropping `TinyStories` perplexity from `116.20` (Standard) → `105.28` (No injection) → **`96.83`** (`+x0`).
 - **Loops + CoT are partners:** On `Ouro-1.4B-Thinking`, scaling loops `k = 1 → 2 → 4` more than doubled CoT accuracy (**`23.3% → 36.7% → 50.0%`**) with the exact same `1.4B` weights, while revealing why adaptive early exit is needed (`3.65×` latency bill when looping on filler words).
@@ -33,4 +33,4 @@ Looped   (4 stored blocks -> 10 layers deep): input -> [Pre] -> ([A] -> [B]) x4 
 
 ## For Agents
 
-👉 Read **[AGENT_REPLICATE.md](./AGENT_REPLICATE.md)** for exact hardware prerequisites, install commands, local tests, GPU scripts, and file layout.
+Read **[AGENT_REPLICATE.md](./AGENT_REPLICATE.md)** for exact hardware prerequisites, install commands, local tests, GPU scripts, and file layout.
